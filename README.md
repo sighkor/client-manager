@@ -29,3 +29,7 @@
 ## 백업
 
 로그인한 상태에서 왼쪽 아래 "백업 내려받기"를 누르면 전체 데이터가 JSON 파일로 저장됩니다. 같은 파일을 `/api/import`로 되돌릴 수 있습니다.
+
+## 배포 기록
+
+- 2026-12-02 Cloudflare Pages 프로젝트 `client-manager`, D1 `clients-db`(바인딩 `DB`), Access 로그인 설정 완료.
