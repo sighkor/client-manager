@@ -22,4 +22,7 @@ r = await j(await call("import", { method: "POST", body: { docs: { "store/client
 assert.equal(r.body.imported, 1);
 const ex = await call("export"); assert.match(ex.headers.get("content-disposition"), /attachment/);
 assert.ok((await ex.json()).docs["store/clients"].rows.c1);
-console.log("API 확인 13건 통과");
+for (const k of ["tasks", "projects", "attend", "manual", "history", "files", "members", "office"])
+  assert.equal((await call("patch", { method: "POST", body: { path: "store/" + k, patch: { rows: { x1: { title: "t" } } } } })).status, 200, "store/" + k + " 저장");
+assert.equal((await call("patch", { method: "POST", body: { path: "store/secrets", patch: {} } })).status, 400, "없는 저장소 거부");
+console.log("API 확인 22건 통과");

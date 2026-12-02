@@ -1,7 +1,7 @@
 // 거래처 관리페이지 저장 API (Cloudflare Pages Functions + D1)
 // 모든 요청은 Cloudflare Access 로그인 토큰을 직접 검증한다. 설정이 빠지면 열리지 않고 막힌다.
 
-const PATH_OK = /^(store\/(clients|agency)|months\/\d{4}-(0[1-9]|1[0-2])|checks\/(vat-\d{4}-[1-4]|(corp|income|pay)-\d{4}))$/;
+const PATH_OK = /^(store\/(clients|agency|tasks|projects|attend|manual|history|files|members|office)|months\/\d{4}-(0[1-9]|1[0-2])|checks\/(vat-\d{4}-[1-4]|(corp|income|pay)-\d{4}))$/;
 const MAX_BODY = 1024 * 1024;
 let certCache = { at: 0, keys: null, team: "" };
 

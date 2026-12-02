@@ -5,7 +5,76 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>서울택스 업무 허브</title>
-<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}/* 2차 화면 */
+input[type=time],input[type=color],input[type=url]{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--panel,#fff);color:inherit;font:inherit}
+input[type=color]{padding:2px;width:44px;height:34px}
+.dlg.lg{width:min(900px,96vw);max-width:none}
+.pair{display:flex;gap:6px}.pair input{min-width:0;flex:1}
+.mt{display:inline-block;color:#fff;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:3px;line-height:1.5}
+.week{display:grid;grid-template-columns:repeat(7,minmax(165px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.tcol{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:340px;display:flex;flex-direction:column;gap:8px}
+.tcol.today{border-color:#16255c;box-shadow:0 0 0 2px #16255c inset}
+.tcol .th b{font-size:15px}.tcol .th span{display:block;font-size:11.5px;color:var(--muted)}
+.band{font-size:11.5px;background:#eef2ff;color:#2f4bbd;border-radius:6px;padding:3px 8px}
+.tg .tgh{font-size:12px;font-weight:700;color:#59627a;margin:4px 0;display:flex;align-items:center;gap:6px}
+.tg.none .tgh{font-weight:500;color:#b0b7c3}
+.sd{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9aa3b2}
+.sd.i{background:#2f6fed}.sd.w{background:#d9920a}.sd.d{background:#1d9a5b}.sd.l{background:#d64545}.sd.c{background:#c3c9d2}
+.tc{position:relative;border:1px solid var(--line);border-radius:9px;padding:7px 8px;margin-bottom:6px;cursor:pointer;background:#fff;font-size:12.5px;overflow:hidden}
+.tc:hover{border-color:#8ea2e8}
+.tc.i{border-left:3px solid #2f6fed}.tc.w{border-left:3px solid #d9920a}.tc.d{opacity:.6}.tc.d .tb span{text-decoration:line-through}.tc.l{border-left:3px solid #d64545}.tc.c{opacity:.5}
+.tc .tw1{margin-bottom:4px;min-height:4px}
+.tc .tb{display:flex;gap:6px;align-items:flex-start;line-height:1.4}.tc .tb input{margin-top:2px;flex:none}
+.tc .tp{font-size:11px;color:var(--muted);margin:4px 0 0 20px}
+.tc .pr{position:absolute;right:0;top:0;font-size:10px;font-weight:800;color:#fff;padding:0 6px;border-bottom-left-radius:8px}
+.tc.priA .pr{background:#d64545}.tc.priB .pr{background:#e08a1a}.tc.priC .pr{background:#8a94a3}
+.tcol .add{margin-top:auto;width:100%;color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mgrid .wh{font-size:12px;font-weight:700;text-align:center;padding:8px 0;border-bottom:1px solid var(--line);color:#59627a}
+.mgrid .wh:first-child{color:#d64545}.mgrid .wh:nth-child(7){color:#2f6fed}
+.mc{min-height:96px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 6px;min-width:0}
+.mc:nth-child(7n){border-right:0}
+.mc.out{background:#fafbfc}.mc.out .mh b{color:#c3c9d2}
+.mc .mh{display:flex;justify-content:space-between;align-items:center}.mc .mh b{font-size:12.5px}
+.mc.today .mh b{background:#16255c;color:#fff;border-radius:6px;padding:1px 7px}
+.mc .mh button{padding:0 6px;line-height:1.3;color:#b0b7c3}
+.ml{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:1px 0}
+.ml::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#9aa3b2;margin-right:5px;vertical-align:middle}
+.ml.i::before{background:#2f6fed}.ml.w::before{background:#d9920a}.ml.d::before{background:#1d9a5b}.ml.l::before{background:#d64545}
+.ml.d{color:var(--muted);text-decoration:line-through}
+.mc .more{font-size:11px;color:var(--muted)}
+.mc.at{cursor:pointer}.mc.at:hover{background:#f5f7ff}
+.chip{display:inline-block;font-size:11px;border-radius:5px;padding:1px 6px;margin:2px 2px 0 0;background:#eef2ff;color:#2f4bbd}
+.chip.a1{background:#fde8e8;color:#b42323}.chip.a2{background:#fff1dc;color:#9a5b00}.chip.a3{background:#e3f6ec;color:#17603c}.chip.a4{background:#e8f0ff;color:#2452b5}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pi{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pi .bd{flex:1;min-width:0;cursor:pointer}.pi .bd b{display:block}.pi .bd span{font-size:12px;color:var(--muted)}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow-x:auto;align-items:start;padding-bottom:8px}
+.kc{background:#f3f5f9;border-radius:12px;padding:10px}
+.kc h3{margin:0 0 8px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.kc h3 span{color:var(--muted);font-weight:500;margin-left:6px}
+.kd{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
+.kd:hover{border-color:#8ea2e8}.kd b{display:block;margin:6px 0 4px}.kd p{margin:0 0 6px;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kd .ft2{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);gap:8px}
+.kd .prog{flex:1}
+.cols2{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}
+.cols2.r{grid-template-columns:minmax(0,1fr) minmax(280px,420px)}
+.side2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.side2 button{display:flex;justify-content:space-between;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px}
+.side2 button.on{background:#eef2ff;color:#16255c;font-weight:700}.side2 button span{color:var(--muted);font-weight:500}.side2 button span.mt{color:#fff;font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.doc h4{margin:0;font-size:15px}.doc p{margin:0;font-size:12.5px;color:var(--muted);flex:1}.doc .ft2{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);align-items:center}
+.star{border:0;background:none;font-size:16px;padding:0 4px;color:#c3c9d2;cursor:pointer}.star.on{color:#e0a100}
+.body{white-space:pre-wrap;line-height:1.7;font-size:14px}
+.hi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.hi.on{border-color:#2f4bbd;box-shadow:0 0 0 1px #2f4bbd inset}.hi b{display:block;margin:3px 0}.hi span{font-size:12px;color:var(--muted)}
+.log{border-top:1px solid var(--line);padding:10px 0}.log:first-child{border-top:0}.log span{font-size:12px;color:var(--muted)}
+.cli{display:flex;gap:8px;align-items:center;padding:3px 0}.cli span{flex:1}
+.pick{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:3px}
+a.btn{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none;color:inherit;background:#fff;font-size:13.5px}
+@media (max-width:820px){.cols2,.cols2.r{grid-template-columns:1fr}.mc{min-height:64px}.ml{font-size:10.5px}}
+</style>
 </head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -544,7 +613,7 @@ document.addEventListener("click",e=>{const t=e.target;
   const fi=t.closest("[data-fil]");if(fi){dlgFiling(fi.dataset.fil);return}
   const up=t.closest("[data-up]");if(up){dlgUnpaid(up.dataset.up);return}
   const ag=t.closest("[data-ag]");if(ag){dlgAgency(ag.dataset.ag);return}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDlg()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDlg();if(e.key==="Enter"&&e.target.matches&&e.target.matches("[data-atd]"))e.target.click()});
 
 /* ═════════ 업무 허브 개편 (1차): 틀·대시보드·거래처 관리·신고·제출 체크 ═════════ */
 const ENG=["기장대리","기장대리(외주)","기장대리(위탁)","신고대리","신고대리(외주)","신고대리(위탁)","신고대리(재산)","신고대리(재산)(외주)","해임","상담","가망 고객","폐업","기타"];
@@ -558,10 +627,10 @@ const WX=[["docs","자료 요청"],["wageS","근로\n간이지급"],["wageR","�
 const WCHK=[["ceoChk","대표\n체크"],["sendChk","납부서\n발송"],["payChk","납부\n확인"]];
 const SIMPLE={vat:{t:"부가가치세",p:"과세기간",terms:["1기 예정","1기 확정","2기 예정","2기 확정"]},corp:{t:"법인세",p:"사업연도"},income:{t:"종합소득세",p:"과세연도"},pay:{t:"지급명세서",p:"제출연도"}};
 const S4=["미신고","신고중","신고완료","납부완료"];
-const NAV=[["home","대시보드"],["clients","거래처 관리"],["agency","신고대리",1],["unpaid","미수금",1],
- ["tasks","업무 스케줄러",0,1],["projects","프로젝트 매니저",0,1],
+const NAV=[["home","대시보드"],["clients","거래처 관리"],["history","거래처 히스토리",1],["contacts","연락처",1],["agency","신고대리",1],["unpaid","미수금",1],
+ ["tasks","업무 스케줄러"],["pending","펜딩 업무 확인",1],["projects","프로젝트 매니저"],
  ["wh","신고·제출 체크"],["wh","원천세",1],["vat","부가가치세",1],["corp","법인세",1],["income","종합소득세",1],["pay","지급명세서",1],["filings","신고·결산(엑셀 항목)",1],
- ["attendance","근태 관리",0,1],["files","파일 관리",0,1],["manual","업무 매뉴얼",0,1],["-"],["settings","설정"]];
+ ["attendance","근태 관리"],["files","파일 관리"],["manual","업무 매뉴얼"],["-"],["settings","설정"]];
 S.checks={};
 Object.assign(UI,{cl2:{q:"",mgr:"",type:"",tax:"",wh:"",eng:"",noOut:true,sort:"code",dir:1},whv:{q:"",mgr:"",cyc:"",done:"",extra:false},sim:{q:"",done:"",year:+kstToday().slice(0,4),term:3},dq:""});
 
@@ -650,7 +719,7 @@ function vDash(){
       <dt>미수 추정액 (${up.length}곳 표시)</dt><dd>${won(upSum)}원</dd>
       <dt>신고대리 완료</dt><dd>${ag.filter(a=>a.stage==="완료").length} / ${ag.length}</dd></dl>
       <p class="note" style="margin:12px 0 0">미수 추정액은 밀린 개월 수 × 월 기장료입니다.</p></div>
-    <div class="card"><h2>처리할 업무 · 진행 중인 프로젝트</h2><p class="note">업무 스케줄러와 프로젝트 매니저는 다음 단계에서 만듭니다. 만들어지면 오늘 할 일, 기한 경과, 진행 중인 프로젝트가 이 자리에 표시됩니다.</p></div>
+    ${dashWork()}
   </div>`}
 
 /* ── 거래처 관리 ── */
@@ -677,6 +746,7 @@ function vClient(id){const raw=(S.clients||{})[id];if(!raw||raw.deleted)return`<
     <h3>기본 정보</h3><div class="kv">${kv("상호명",c.name)}${kv("거래처코드",c.code)}${kv("약칭",c.short)}</div>
     <h3>사업장 정보</h3><div class="kv">${kv("사업자번호",c.bizNo)}${kv("개업일",c.openDate)}${kv("사업장 주소",c.addr)}</div>
     <h3>대표자 · 연락처</h3><div class="kv">${kv("대표자명",c.ceo)}${kv("핸드폰",c.phone)}${kv("전화번호",c.tel)}${kv("메일",c.email)}</div>
+    <h3>업무 담당자 연락처</h3><div class="kv">${kv("이름",c.staffName)}${kv("연락처",c.staffPhone)}${kv("메일",c.staffEmail)}</div>
     <h3>세무 유형</h3><div class="kv">${kv("결산월",c.closeMonth?c.closeMonth+"월":"")}${kv("과세유형",c.taxType)}${kv("원천세",c.wh)}${kv("소득 지급 유형",INC.filter(([k])=>inc[k]).map(x=>x[1]).join(" · "))}${kv("실지급일",c.payDate)}${kv("원천세 특이사항",c.whNote)}</div>
     <h3>주업종</h3><div class="kv">${kv("업태",c.biz)}${kv("종목",c.item)}</div>
     <h3>홈택스 · 프로그램</h3><div class="kv">${kv("홈택스 ID",c.hometaxId)}${kv("프로그램",c.program)}</div>
@@ -685,7 +755,7 @@ function vClient(id){const raw=(S.clients||{})[id];if(!raw||raw.deleted)return`<
   </div><div style="display:flex;flex-direction:column;gap:14px">
     <div class="sec"><h3>${monthLabel(UI.month)} 원천세</h3>${row?`<p style="margin:0 0 8px"><span class="badge ${row.st==="완료"||row.st==="무신고"?"b2":row.st==="진행중"?"b1":""}">${row.st}</span></p><div style="display:flex;flex-wrap:wrap;gap:6px">${[...WD,...WF].filter(([k])=>!wNA(row.o[k])).map(([k,l])=>`<span style="font-size:11.5px;color:var(--muted)">${esc(l.replace(/\n/g," "))} ${wcell(id,k,row.o[k],WF.some(x=>x[0]===k))}</span>`).join("")||`<span class="note">대상 항목 없음</span>`}</div>`:`<p class="note" style="margin:0">이 달 체크리스트에 없습니다.</p>`}</div>
     <div class="sec"><h3>미수금</h3>${u?`<p style="margin:0"><b>${esc(u.desc)}</b></p><p class="note" style="margin:4px 0 0">${u.amt!=null?won(u.amt)+"원 · ":""}${esc(u.calc)}</p>`:`<p class="note" style="margin:0">표시된 미수금이 없습니다.</p>`}</div>
-    <div class="sec"><h3>히스토리 · 업무 · 프로젝트 · 자료</h3><p class="note" style="margin:0">다음 단계에서 만듭니다.</p></div>
+    ${clientSide(id)}
   </div></div>
   <p class="note">주민등록번호와 홈택스 비밀번호는 이 페이지에 저장하지 않습니다.</p>`}
 function dlgClient2(id){
@@ -702,6 +772,7 @@ function dlgClient2(id){
     ${inp("biz","업태")}${inp("item","종목")}
     <label class="fld full"><span>사업장 주소</span><input type="text" id="g_addr" value="${esc(c.addr||"")}"></label>
     ${inp("ceo","대표자명")}${inp("phone","핸드폰")}${inp("tel","전화번호")}${inp("email","메일")}
+    ${inp("staffName","업무 담당자명")}${inp("staffPhone","업무 담당자 연락처")}${inp("staffEmail","업무 담당자 메일")}<span></span>
     ${inp("closeMonth","결산월","예: 12")}${inp("payDate","실지급일","예: 25일, 익월 10일")}
     <div class="fld full"><span>소득 지급 유형</span><div class="checks">${INC.map(([k,l])=>`<label class="ck"><input type="checkbox" data-inc="${k}"${inc[k]?" checked":""}> ${l}</label>`).join("")}</div></div>
     ${inp("whNote","원천세 특이사항")}${pick("program","프로그램",[["","선택 안 함"],...PROGRAMS])}
@@ -714,7 +785,7 @@ function dlgClient2(id){
   $("#gSave").onclick=()=>{const g=k=>$("#g_"+k).value.trim();if(!g("name")){toast("상호명을 입력해 주세요.");return}
     const feeRaw=g("fee").replace(/[^0-9]/g,""),ni={};document.querySelectorAll("[data-inc]").forEach(e=>ni[e.dataset.inc]=e.checked);
     const eng=g("engage"),data={deleted:false};
-    ["code","short","name","type","taxType","bizNo","wh","manager","engage","biz","item","addr","ceo","phone","tel","email","closeMonth","payDate","whNote","program","hometaxId","joinDate","payDay","unpaid","source"].forEach(k=>data[k]=g(k));
+    ["code","short","name","type","taxType","bizNo","wh","manager","engage","biz","item","addr","ceo","phone","tel","email","staffName","staffPhone","staffEmail","closeMonth","payDate","whNote","program","hometaxId","joinDate","payDay","unpaid","source"].forEach(k=>data[k]=g(k));
     data.note=$("#g_note").value;data.inc=ni;data.fee=feeRaw===""?null:Number(feeRaw);if(feeRaw!=="")data.feeNote="";
     data.state=/해임|폐업/.test(eng)?"해지":/상담|가망|기타/.test(eng)?"보류":"진행";
     data.cycle={"매월":"월별","반기":"반기"}[data.wh]||"";
@@ -731,6 +802,7 @@ function monthBar(){const y=+UI.month.slice(0,4),m=+UI.month.slice(5,7);
   return`<b style="font-size:13px">지급월</b><span class="seg"><button type="button" data-yr="-1">‹</button><button type="button" disabled style="color:var(--ink);font-weight:700;opacity:1">${y}년</button><button type="button" data-yr="1">›</button></span>
   <span class="seg mon">${Array.from({length:12},(_,i)=>`<button type="button" data-mon="${i+1}" class="${i+1===m?"on":""}">${i+1}</button>`).join("")}</span>`}
 function vWh(){
+  if(UI.whv.tab==="send")return vWhSend();
   const ym=UI.month,u=UI.whv,all=whRows(ym),m=S.months[ym]||{},dl=m.deadline||deadlineFor(ym);
   const rows=all.filter(r=>(!u.q||match(r.c,u.q)||String(r.c.short).includes(u.q))&&(!u.mgr||r.c.manager===u.mgr)&&(!u.cyc||r.c.wh===u.cyc)&&(!u.done||(u.done==="done")===r.done));
   const done=all.filter(r=>r.done).length,pct=all.length?Math.round(done/all.length*100):0;
@@ -738,7 +810,7 @@ function vWh(){
   const types=r=>{const inc=r.raw.types||{};return INC.map(([k,l])=>{const on=k in inc?inc[k]:!wNA(r.o[k]);return`<button type="button" class="ty ${on?"on":""}" data-ty="${r.id}" data-k="${k}" data-on="${on?1:0}">${l}</button>`}).join("")};
   const sent=r=>{const a=WD.map(([k])=>r.o[k]).filter(v=>!wNA(v));if(!a.length)return`<span style="color:#b3bac3">해당없음</span>`;const s=a.filter(v=>v==="발송완료").length;
     return`<span style="font-size:11px;font-weight:600;color:${s===a.length?"#1d7a4c":s?"#a56200":"#8a94a3"}">${s===a.length?"발송완료":s?"일부 발송":"미발송"}<br>${s}/${a.length}</span>`};
-  return`<div class="ph"><div style="display:flex;align-items:center;gap:12px"><h1>원천세</h1><span class="seg"><button class="on" type="button">신고 체크</button><button type="button" data-later="납부서 발송">납부서 발송</button></span></div>
+  return`<div class="ph"><div style="display:flex;align-items:center;gap:12px"><h1>원천세</h1>${segs("whTab",[["chk","신고 체크"],["send","납부서 발송"]],"chk")}</div>
     <div class="act">${monthBar()}<button class="primary" id="genMonth">이 달 체크리스트 만들기</button></div></div>
   <div class="bar"><input type="search" id="whQ" placeholder="거래처 검색..." value="${esc(u.q)}">${sel("whMgr",[["","담당자 전체"],...managers()],u.mgr)}
     ${segs("whCyc",[["","전체"],"매월","반기"],u.cyc)}${segs("whDone",[["","전체"],["open","미완료"],["done","완료"]],u.done)}
@@ -789,16 +861,16 @@ function vSettings(){return head("설정","백업과 초기 데이터")+`<div cl
   <h3>로그인 허용</h3><p style="margin:0;font-size:13.5px">접속할 수 있는 직원 이메일은 Cloudflare Access의 staff 정책에서 관리합니다. 회사 기본정보·멤버 관리 화면은 다음 단계에서 만듭니다.</p></div>`}
 
 /* ── 틀·라우팅 ── */
-function route2(){const h=(location.hash||"").slice(1);if(h.startsWith("client/"))return["client",h.slice(7)];return[NAV.some(x=>x[0]===h)?h:"home"]}
+function route2(){const h=(location.hash||"").slice(1);if(h.startsWith("client/"))return["client",h.slice(7)];if(h.startsWith("project/"))return["project",h.slice(8)];if(h.startsWith("manual/"))return["manualdoc",h.slice(7)];return[NAV.some(x=>x[0]===h)?h:"home"]}
 function render(){
   if(!S.ready)return;
-  const [r,arg]=route2(),grp={client:"clients",agency:"clients",unpaid:"clients",vat:"wh",corp:"wh",income:"wh",pay:"wh",filings:"wh"};
+  const [r,arg]=route2(),grp={client:"clients",agency:"clients",unpaid:"clients",history:"clients",contacts:"clients",pending:"tasks",project:"projects",manualdoc:"manual",vat:"wh",corp:"wh",income:"wh",pay:"wh",filings:"wh"};
   $("#menu").innerHTML=NAV.map(([k,l,sub,later])=>k==="-"?`<div class="sep"></div>`:`<a href="#${k}" class="${sub?"sub ":""}${(sub?k===r:(k===r||grp[r]===k)&&!(k==="wh"&&sub))?"on":""}"><span>${l}</span>${later?`<span class="later">예정</span>`:""}</a>`).join("");
   const ae=document.activeElement,aid=ae&&ae.id&&!ae.closest("#dlgRoot")?ae.id:null,wm=ae&&ae.dataset&&ae.dataset.wm,pos=(aid||wm)?ae.selectionStart:null;
   if(wm&&ae.value!==((S.months[UI.month]||{}).rows||{})[wm]?.memo)return; // 특이사항을 입력하는 중에는 다시 그리지 않는다
   const sc=document.querySelector(".tw"),sl=sc?sc.scrollLeft:0;
   const views={home:vDash,clients:vClients2,client:()=>vClient(arg),agency:vAgency,unpaid:vUnpaid,wh:vWh,vat:()=>vSimple("vat"),corp:()=>vSimple("corp"),income:()=>vSimple("income"),pay:()=>vSimple("pay"),filings:vFilings,
-    tasks:()=>vLater("업무 스케줄러"),projects:()=>vLater("프로젝트 매니저"),attendance:()=>vLater("근태 관리"),files:()=>vLater("파일 관리"),manual:()=>vLater("업무 매뉴얼"),settings:vSettings};
+    tasks:vTasks,pending:vPending,projects:vProjects,project:()=>vProject(arg),attendance:vAttend,files:vFiles,manual:vManual,manualdoc:()=>vManualDoc(arg),history:vHistory,contacts:vContacts,settings:vSettings2};
   $("#page").innerHTML=(S.canWrite?"":`<div class="banner">보기 전용으로 열려 있습니다. 수정한 내용은 저장되지 않습니다.</div>`)+views[r]();
   const sc2=document.querySelector(".tw");if(sc2&&sl)sc2.scrollLeft=sl;
   const el=aid?$("#"+aid):wm?document.querySelector(`[data-wm="${wm}"]`):null;
@@ -814,7 +886,7 @@ document.addEventListener("change",e=>{const t=e.target,id=t.id;
 document.addEventListener("click",e=>{const t=e.target;if(t.closest("#dlgRoot"))return;
   const wc=t.closest("[data-wc]");if(wc){whClick(wc);return}
   const ty=t.closest("[data-ty]");if(ty){tyClick(ty);return}
-  const sg=t.closest("[data-seg] button");if(sg){const id=sg.parentNode.dataset.seg,v=sg.dataset.v;({whCyc:()=>UI.whv.cyc=v,whDone:()=>UI.whv.done=v,simDone:()=>UI.sim.done=v,simTerm:()=>UI.sim.term=+v})[id]();render();return}
+  const sg=t.closest("[data-seg] button");if(sg){const id=sg.parentNode.dataset.seg,v=sg.dataset.v;({whCyc:()=>UI.whv.cyc=v,whDone:()=>UI.whv.done=v,simDone:()=>UI.sim.done=v,simTerm:()=>UI.sim.term=+v,...SEG2(v)})[id]();render();return}
   const mo=t.closest("[data-mon]");if(mo){UI.month=UI.month.slice(0,5)+String(mo.dataset.mon).padStart(2,"0");render();return}
   const yr=t.closest("[data-yr]");if(yr){UI.month=(+UI.month.slice(0,4)+ +yr.dataset.yr)+UI.month.slice(4);render();return}
   const sy=t.closest("[data-sy]");if(sy){UI.sim.year+=+sy.dataset.sy;render();return}
@@ -828,6 +900,355 @@ document.addEventListener("click",e=>{const t=e.target;if(t.closest("#dlgRoot"))
   const la=t.closest("[data-later]");if(la){toast(la.dataset.later+" 화면은 다음 단계에서 만듭니다.");return}
   const del=t.closest("#cDel2");if(del){if(del.dataset.sure){saveClient(del.dataset.id,{deleted:true});toast("삭제했습니다.");location.hash="clients"}else{del.dataset.sure=1;del.textContent="한 번 더 누르면 삭제됩니다"}}});
 
+/* ───────── 2차: 업무·프로젝트·근태·매뉴얼·히스토리·연락처·파일·설정 ───────── */
+const STORES=["tasks","projects","attend","manual","history","files","members","office"];
+STORES.forEach(k=>S[k]={});
+const TS=["Planned","In Progress","Wait","Done","Delayed","Cancelled"];
+const TSK={"Planned":"p","In Progress":"i","Wait":"w","Done":"d","Delayed":"l","Cancelled":"c"};
+const TATTR=["사무실 미팅","외부","기타 개인일정"];
+const PS=["계획","진행","사후관리 필요","보류","완료"];
+const AT=["연차","반차(오전)","반차(오후)","재택근무","출장"];
+const MC=["공통 업무","기장·전표","원천세","부가가치세","법인세","종합소득세","재산세제","거래처별 업무","교육·일정"];
+const HT=["상담","사업 변동","주요 세무사항","계약·수임","기타"],HV=["전화","카톡","방문","메일","기타"];
+const FTAX=["원천세","부가가치세","법인세","종합소득세","지급명세서","4대보험","기타"],FKIND=["신고서","접수증","납부서","증빙","계약서","기타"];
+const WK=["일","월","화","수","목","금","토"];
+const rowsOf=k=>Object.entries(S[k]||{}).filter(([,v])=>v&&!v.deleted).map(([id,v])=>({id,...v}));
+const saveRow=(k,id,data)=>write("store/"+k,{rows:{[id]:data}});
+const members=()=>rowsOf("members").sort((a,b)=>(a.order||0)-(b.order||0));
+const mem=id=>{const m=(S.members||{})[id];return m&&!m.deleted?m:null};
+const mname=id=>{const m=mem(id);return m?m.name:""};
+const mnick=id=>{const m=mem(id);return m?(m.nick||m.name):""};
+const mcol=m=>/^#[0-9a-fA-F]{6}$/.test(m.color||"")?m.color:mcolor(m.name);
+const mtag=id=>{const m=mem(id);return m?`<span class="mt" style="background:${mcol(m)}">${esc(m.nick||m.name)}</span>`:""};
+const meId=()=>{const u=String(S.user||"").toLowerCase(),m=members().find(m=>m.email&&m.email.toLowerCase()===u);return m?m.id:""};
+const meName=()=>mname(meId())||String(S.user||"").split("@")[0];
+function cname(id){if(id==="all")return"전 거래처";if(id==="office")return"사무실 내부";const c=(S.clients||{})[id];return c?N(c).short:""}
+const clientOpts=first=>[["",first],["all","전 거래처"],["office","사무실 내부"],...clients2().sort((a,b)=>String(a.short).localeCompare(String(b.short),"ko")).map(c=>[c.id,c.short+(c.code?" "+c.code:"")])];
+const addDays=(d,n)=>new Date(Date.parse(d+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+const dow=d=>new Date(d+"T00:00:00Z").getUTCDay();
+function addMon(d,i){const ym=addMonth(d.slice(0,7),i),last=new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7),0)).getUTCDate();return ym+"-"+String(Math.min(+d.slice(8),last)).padStart(2,"0")}
+const md=d=>(+d.slice(5,7))+"/"+(+d.slice(8));
+const stamp=t=>t?new Date(t+9*3600000).toISOString().slice(0,16).replace("T"," "):"";
+const sure=(b,fn)=>{if(b.dataset.sure)fn();else{b.dataset.sure=1;b.textContent="한 번 더 누르면 삭제됩니다"}};
+Object.assign(UI,{tk:{view:"week",day:kstToday(),who:""},pd:{q:"",st:"pending",who:"",when:"",until:"",sel:{}},pj:{client:""},
+  at:{view:"one",ym:kstToday().slice(0,7),m:""},mn:{cat:"",sort:"name",q:""},hs:{tab:"all",q:"",client:"",type:"",from:"",to:"",sel:""},ct:{q:"",kind:"",act:true},fl:{grp:"client",q:""}});
+function SEG2(v){return{tkView:()=>UI.tk.view=v,atView:()=>UI.at.view=v,mnSort:()=>UI.mn.sort=v,hsTab:()=>{UI.hs.tab=v;UI.hs.sel=""},flGrp:()=>UI.fl.grp=v,whTab:()=>UI.whv.tab=v}}
+
+/* ── 업무 스케줄러 ── */
+const tasks=()=>rowsOf("tasks");
+const tEnd=t=>t.end||t.start||"";
+const tOpen=t=>t.st!=="Done"&&t.st!=="Cancelled";
+const tOn=(t,d)=>!!t.start&&t.start<=d&&d<=tEnd(t);
+const tOver=(t,today)=>tOpen(t)&&!!tEnd(t)&&tEnd(t)<today;
+function tCard(t){const pj=t.project&&(S.projects||{})[t.project],cl=t.checklist||[];
+  return`<div class="tc ${TSK[t.st]||"p"}${t.pri?" pri"+esc(t.pri):""}" data-task="${t.id}"><div class="tw1">${(t.who||[]).map(mtag).join("")}${t.startT?`<span style="font-size:11px;color:var(--muted)">${esc(t.startT)}</span>`:""}${t.pri?`<span class="pr" title="중요도 ${esc(t.pri)}">${esc(t.pri)}</span>`:""}</div>
+    <div class="tb"><input type="checkbox" data-tdone="${t.id}"${t.st==="Done"?" checked":""} title="완료 표시"><span>${t.client?`<b>${esc(cname(t.client))}</b> | `:""}${esc(t.title)}</span></div>
+    ${pj&&!pj.deleted?`<div class="tp">▣ ${esc(pj.name)}</div>`:""}${cl.length?`<div class="tp">체크리스트 ${cl.filter(x=>x.done).length}/${cl.length}</div>`:""}${t.end&&t.end!==t.start?`<div class="tp">~ ${md(t.end)}</div>`:""}</div>`}
+function vTasks(){const u=UI.tk,today=kstToday(),all=tasks().filter(t=>!u.who||(t.who||[]).includes(u.who));
+  const wk=u.view==="week",s=addDays(u.day,-dow(u.day));
+  const title=wk?`${md(s)} ~ ${md(addDays(s,6))}`:`${+u.day.slice(0,4)}년 ${+u.day.slice(5,7)}월`;
+  let body;
+  if(wk){body=`<div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=addDays(s,i),ts=all.filter(t=>tOn(t,d));
+      const lab=d===today?"오늘":d===addDays(today,1)?"내일":md(d);
+      return`<div class="tcol${d===today?" today":""}"><div class="th"><b>${lab}</b><span>${md(d)} ${WK[dow(d)]}요일</span></div>${+d.slice(8)<=10?`<div class="band">원천세 작업기간</div>`:""}
+        ${TS.map(st=>{const g=ts.filter(t=>t.st===st);return`<div class="tg${g.length?"":" none"}"><div class="tgh"><i class="sd ${TSK[st]}"></i>${st} ${g.length||""}</div>${g.map(tCard).join("")}</div>`}).join("")}
+        <button class="ghost add" data-newtask="${d}" title="새 업무 추가">+</button></div>`}).join("")}</div>`}
+  else{const first=u.day.slice(0,8)+"01",g0=addDays(first,-dow(first)),ym=u.day.slice(0,7);let n=42;if(addDays(g0,35).slice(0,7)!==ym)n=35;
+    body=`<div class="mgrid">${WK.map(w=>`<div class="wh">${w}</div>`).join("")}${Array.from({length:n},(_,i)=>{const d=addDays(g0,i),ts=all.filter(t=>tOn(t,d));
+      return`<div class="mc${d.slice(0,7)===ym?"":" out"}${d===today?" today":""}"><div class="mh"><b>${+d.slice(8)}</b><button class="ghost" data-newtask="${d}" title="새 업무 추가">+</button></div>
+        ${ts.slice(0,3).map(t=>`<div class="ml ${TSK[t.st]||"p"}" data-task="${t.id}" title="${esc(t.title)}">${t.client?esc(cname(t.client))+" ":""}${esc(t.title)}</div>`).join("")}${ts.length>3?`<div class="more">외 ${ts.length-3}건</div>`:""}</div>`}).join("")}</div>`}
+  return`<div class="ph"><div style="display:flex;align-items:center;gap:12px"><h1>업무 스케줄러</h1>${segs("tkView",[["week","주간"],["month","월간"]],u.view)}</div>
+    <div class="act"><button data-tkmove="-1" title="이전">‹</button><b style="min-width:110px;text-align:center">${title}</b><button data-tkmove="1" title="다음">›</button><button data-tkmove="0">오늘</button>
+      ${sel("tkWho",[["","담당 전체"],...members().map(m=>[m.id,m.name])],u.who)}<button class="primary" data-newtask="${wk?today:u.day}">+ 업무 추가</button><button data-go="pending">펜딩 업무 보기 ›</button></div></div>
+  ${members().length?"":`<div class="banner">담당자를 고르려면 먼저 <a href="#settings">설정</a>에서 멤버를 등록해 주세요.</div>`}${body}
+  <p class="note">업무 카드를 누르면 수정 화면이 열리고, 카드 앞 체크박스는 완료(Done) 표시입니다. 여러 날에 걸친 업무는 기간 안의 날짜마다 보입니다. ‘원천세 작업기간’ 띠는 매월 1~10일에 표시합니다.</p>`}
+function dlgTask(id,pre){const t=id?clone((S.tasks||{})[id]||{}):Object.assign({st:"Planned",who:meId()?[meId()]:[],start:kstToday(),checklist:[]},pre||{});
+  let cl=clone(t.checklist||[]);
+  dialog(`<h2>${id?"업무 수정":"새 업무"}</h2><div class="form">
+    <label class="fld"><span>거래처</span>${sel("k_client",clientOpts("거래처 선택"),t.client||"")}</label>
+    <div class="fld"><span>담당</span><div class="checks">${members().map(m=>`<label class="ck"><input type="checkbox" data-kwho="${m.id}"${(t.who||[]).includes(m.id)?" checked":""}> ${esc(m.name)}</label>`).join("")||`<span class="note">설정에서 멤버를 먼저 등록해 주세요.</span>`}</div></div>
+    <label class="fld full"><span>업무 제목 *</span><input type="text" id="k_title" value="${esc(t.title||"")}" placeholder="업무 제목"></label>
+    <div class="fld"><span>시작</span><div class="pair"><input type="date" id="k_start" value="${esc(t.start||"")}"><input type="time" id="k_startT" value="${esc(t.startT||"")}"></div></div>
+    <div class="fld"><span>종료</span><div class="pair"><input type="date" id="k_end" value="${esc(t.end||"")}"><input type="time" id="k_endT" value="${esc(t.endT||"")}"></div></div>
+    <label class="fld"><span>상태</span>${sel("k_st",TS,t.st||"Planned")}</label>
+    <div class="fld"><span>중요도 · 속성</span><div class="pair">${sel("k_pri",[["","-"],"A","B","C"],t.pri||"")}${sel("k_attr",[["","-"],...TATTR],t.attr||"")}</div></div>
+    <div class="fld full"><span>체크리스트</span><div id="k_cl"></div><input type="text" id="k_clAdd" placeholder="+ 항목을 적고 Enter"></div>
+    <label class="fld full"><span>메모</span><textarea id="k_memo" rows="3" placeholder="메모...">${esc(t.memo||"")}</textarea></label>
+    <label class="fld"><span>프로젝트</span>${sel("k_project",[["","프로젝트에 포함하지 않음"],...rowsOf("projects").map(p=>[p.id,p.name])],t.project||"")}</label>
+    ${id?"":`<div class="fld"><span>반복 복사</span><div class="pair">${sel("k_rep",[["","반복 없음"],["d","매일"],["w","매주"],["m","매월"]],"")}<input type="number" id="k_repN" min="1" max="24" value="4" title="추가로 만들 횟수"></div></div>`}</div>
+    <p class="note">${id?"":"반복 복사를 고르면 이 업무 외에 입력한 횟수만큼 같은 업무가 더 만들어집니다. "}날짜를 비우면 ‘날짜 미지정’ 업무로 펜딩 목록에만 나옵니다.</p>
+    <div class="ft">${id?`<button class="l danger" id="kDel">삭제</button>`:""}<button data-x>취소</button><button class="primary" id="kSave">${id?"저장":"업무 추가"}</button></div>`);
+  const draw=()=>{$("#k_cl").innerHTML=cl.map((c,i)=>`<div class="cli"><input type="checkbox" data-i="${i}"${c.done?" checked":""}><span>${esc(c.t)}</span><button type="button" class="ghost" data-rm="${i}">✕</button></div>`).join("")};draw();
+  $("#k_cl").onchange=e=>{const i=e.target.dataset.i;if(i!=null)cl[+i].done=e.target.checked};
+  $("#k_cl").onclick=e=>{const b=e.target.closest("[data-rm]");if(b){cl.splice(+b.dataset.rm,1);draw()}};
+  const addCl=()=>{const v=$("#k_clAdd").value.trim();if(v){cl.push({t:v,done:false});$("#k_clAdd").value="";draw()}};
+  $("#k_clAdd").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addCl()}};
+  $("#kSave").onclick=()=>{addCl();const g=k=>$("#k_"+k).value.trim();if(!g("title")){toast("업무 제목을 입력해 주세요.");return}
+    if(g("end")&&g("start")&&g("end")<g("start")){toast("종료일이 시작일보다 빠릅니다.");return}
+    const who=[];document.querySelectorAll("[data-kwho]").forEach(e=>e.checked&&who.push(e.dataset.kwho));
+    const data={client:g("client"),who,title:g("title"),start:g("start"),startT:g("startT"),end:g("end"),endT:g("endT"),st:g("st"),pri:g("pri"),attr:g("attr"),checklist:cl,memo:$("#k_memo").value,project:g("project"),deleted:false};
+    if(id){saveRow("tasks",id,data).then(ok=>ok&&toast("저장했습니다."));closeDlg();return}
+    data.by=S.user;data.at=Date.now();const rows={[newId("t")]:data},rep=g("rep"),n=rep&&data.start?Math.min(24,Math.max(1,parseInt(g("repN"),10)||1)):0;
+    const sh=(d,i)=>!d?"":rep==="d"?addDays(d,i):rep==="w"?addDays(d,7*i):addMon(d,i);
+    for(let i=1;i<=n;i++)rows[newId("t")+i]=Object.assign(clone(data),{start:sh(data.start,i),end:sh(data.end,i),checklist:cl.map(c=>({t:c.t,done:false}))});
+    write("store/tasks",{rows}).then(ok=>ok&&toast(n?`업무 ${n+1}건을 추가했습니다.`:"업무를 추가했습니다."));closeDlg()};
+  if(id)$("#kDel").onclick=e=>sure(e.currentTarget,()=>{saveRow("tasks",id,{deleted:true});closeDlg();toast("삭제했습니다.")})}
+function pdList(){const u=UI.pd,today=kstToday();return tasks().filter(t=>{
+    if(u.st==="pending"){if(!tOpen(t)||(t.start&&t.start>today))return false}else if(u.st!=="all"&&t.st!==u.st)return false;
+    if(u.who==="none"?(t.who||[]).length>0:(u.who&&!(t.who||[]).includes(u.who)))return false;
+    if(u.when==="over"&&!tOver(t,today))return false;if(u.when==="undated"&&t.start)return false;
+    if(u.until&&(!tEnd(t)||tEnd(t)>u.until))return false;
+    if(u.q){const q=u.q.toLowerCase(),pj=(S.projects||{})[t.project];if(![t.title,cname(t.client),t.memo,pj&&pj.name].some(v=>v&&String(v).toLowerCase().includes(q)))return false}
+    return true}).sort((a,b)=>(tEnd(a)||"9999")<(tEnd(b)||"9999")?-1:(tEnd(a)||"9999")>(tEnd(b)||"9999")?1:0)}
+function tLine(t,today,pick){const pj=(S.projects||{})[t.project];
+  return`<div class="pi">${pick?`<input type="checkbox" data-pdsel="${t.id}"${UI.pd.sel[t.id]?" checked":""}>`:""}<div class="bd" data-task="${t.id}"><span>${(t.who||[]).map(mtag).join("")}${t.pri?`중요도 ${esc(t.pri)} · `:""}${esc(cname(t.client))}</span><b>${esc(t.title)}</b>${pj&&!pj.deleted?`<span>▣ ${esc(pj.name)}</span>`:""}</div>
+    <span class="badge ${t.st==="In Progress"?"b1":t.st==="Done"?"b2":t.st==="Wait"?"b3":""}">${esc(t.st)}</span><span style="font-size:12px;min-width:120px;text-align:right;color:${tOver(t,today)?"#d64545":"var(--muted)"}">${tEnd(t)?"기한 "+tEnd(t)+(tOver(t,today)?" · 경과":""):"날짜 미지정"}</span></div>`}
+function vPending(){const u=UI.pd,today=kstToday(),a=pdList(),open=tasks().filter(t=>tOpen(t)&&!(t.start&&t.start>today)),nSel=Object.keys(u.sel).filter(k=>a.some(t=>t.id===k)).length;
+  return`<div style="font-size:13px"><a href="#tasks">업무 스케줄러</a></div>`+head("펜딩 업무 확인","완료·취소되지 않은 업무를 전체 기간에서 확인합니다. 날짜 없는 업무도 포함됩니다.",`<button id="reload">새로고침</button>`)+`
+  <div class="tiles"><div class="tile"><div class="l">펜딩 업무</div><div class="v">${open.length}</div></div><div class="tile${open.some(t=>tOver(t,today))?" alert":""}"><div class="l">기한 경과</div><div class="v">${open.filter(t=>tOver(t,today)).length}</div></div><div class="tile"><div class="l">날짜 미지정</div><div class="v">${open.filter(t=>!t.start).length}</div></div></div>
+  <div class="bar"><input type="search" id="pdQ" placeholder="업무명, 거래처명 또는 내용" value="${esc(u.q)}">${sel("pdSt",[["pending","펜딩 (완료·취소·미래 예정 제외)"],["all","전체 (완료·취소 포함)"],...TS],u.st)}
+    ${sel("pdWho",[["","전체 담당자"],["none","담당자 미지정"],...members().map(m=>[m.id,m.name])],u.who)}${sel("pdWhen",[["","전체 일정"],["over","기한 경과"],["undated","날짜 미지정"]],u.when)}
+    <label class="ck">기한이 다음 날짜까지 <input type="date" id="pdUntil" value="${esc(u.until)}"></label><button id="pdReset">초기화</button></div>
+  <div class="bar"><b>검색 결과 ${a.length}건</b><span class="note" style="margin:0">기한이 빠른 순 · 날짜 미지정은 마지막</span><span class="sp"><label class="ck"><input type="checkbox" id="pdAll"${a.length&&nSel===a.length?" checked":""}> 전체 선택</label> ${nSel}개 선택 <button class="danger" id="pdDel"${nSel?"":" disabled"}>선택 업무 삭제</button></span></div>
+  ${a.length?`<div class="plist">${a.map(t=>tLine(t,today,true)).join("")}</div>`:`<div class="empty">조건에 맞는 업무가 없습니다.</div>`}`}
+
+/* ── 프로젝트 매니저 ── */
+function pjStat(id){const ts=tasks().filter(t=>t.project===id&&t.st!=="Cancelled"),d=ts.filter(t=>t.st==="Done").length;return{n:ts.length,d,pct:ts.length?Math.round(d/ts.length*100):0}}
+function dueTag(p,today){if(!p.due)return"";const n=Math.round((Date.parse(p.due)-Date.parse(today))/864e5);return p.st==="완료"?`<span class="pill">${esc(p.due)}</span>`:n<0?`<span class="pill e3">${-n}일 초과</span>`:`<span class="pill t1">${n===0?"오늘":"D-"+n}</span>`}
+function vProjects(){const today=kstToday(),all=rowsOf("projects"),a=all.filter(p=>!UI.pj.client||(p.clients||[]).includes(UI.pj.client));
+  return head("프로젝트 매니저",`총 ${a.length}개`,`${sel("pjCl",clientOpts("거래처 필터"),UI.pj.client)}<button class="primary" data-newpj="진행">+ 프로젝트 추가</button>`)+`
+  <div class="kan">${PS.map(st=>{const g=a.filter(p=>(p.st||"계획")===st).sort((x,y)=>(x.due||"9")<(y.due||"9")?-1:1);
+    return`<div class="kc"><h3><span style="color:inherit;margin:0;font-weight:700">${st}<span>${g.length}</span></span><button class="ghost" data-newpj="${st}" title="${st} 프로젝트 추가">+</button></h3>
+      ${g.map(p=>{const s=pjStat(p.id);return`<div class="kd" data-go="project/${p.id}"><div class="ft2">${dueTag(p,today)||"<span></span>"}<span>${esc(mname(p.owner))}</span></div><b>${esc(p.name)}</b>${p.desc?`<p>${esc(p.desc)}</p>`:""}
+        <div style="font-size:12px;margin-bottom:6px">${(p.clients||[]).map(cname).filter(Boolean).map(esc).join(", ")}</div><div class="ft2"><span>${s.d}/${s.n}</span><div class="prog"><span style="width:${s.pct}%"></span></div><b>${s.pct}%</b></div></div>`}).join("")||`<p class="note" style="margin:6px 4px">없음</p>`}</div>`}).join("")}</div>
+  <p class="note">진행률은 프로젝트에 연결된 업무 가운데 Done 상태인 업무의 비율입니다(취소한 업무는 빼고 계산).</p>`}
+function dlgProject(id,pre){const p=id?clone((S.projects||{})[id]||{}):Object.assign({st:"진행",clients:[],owner:meId()},pre||{});
+  const opts=clientOpts("").slice(1);
+  dialog(`<h2>${id?"프로젝트 수정":"프로젝트 추가"}</h2><div class="form">
+    <label class="fld full"><span>프로젝트명 *</span><input type="text" id="p_name" value="${esc(p.name||"")}" placeholder="프로젝트 이름을 입력하세요"></label>
+    <label class="fld"><span>시작일</span><input type="date" id="p_start" value="${esc(p.start||"")}"></label><label class="fld"><span>처리 기한</span><input type="date" id="p_due" value="${esc(p.due||"")}"></label>
+    <label class="fld"><span>주 담당</span>${sel("p_owner",[["","-"],...members().map(m=>[m.id,m.name])],p.owner||"")}</label><label class="fld"><span>상태</span>${sel("p_st",PS,p.st||"진행")}</label>
+    <div class="fld full"><span>거래처 (복수 선택 가능)</span><input type="search" id="p_cq" placeholder="상호·코드 검색" style="margin-bottom:6px"><div class="pick" id="p_cl">${opts.map(([v,l])=>`<label class="ck" data-l="${esc(l.toLowerCase())}"><input type="checkbox" data-pc="${esc(v)}"${(p.clients||[]).includes(v)?" checked":""}> ${esc(l)}</label>`).join("")}</div></div>
+    <label class="fld full"><span>프로젝트 설명</span><textarea id="p_desc" rows="3" placeholder="프로젝트 설명을 입력하세요...">${esc(p.desc||"")}</textarea></label></div>
+    <div class="ft"><button data-x>취소</button><button class="primary" id="pSave">${id?"저장":"프로젝트 추가"}</button></div>`);
+  $("#p_cq").oninput=e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#p_cl label").forEach(l=>l.style.display=!q||l.dataset.l.includes(q)?"":"none")};
+  $("#pSave").onclick=()=>{const g=k=>$("#p_"+k).value.trim();if(!g("name")){toast("프로젝트명을 입력해 주세요.");return}
+    const cs=[];document.querySelectorAll("[data-pc]").forEach(e=>e.checked&&cs.push(e.dataset.pc));
+    const data={name:g("name"),start:g("start"),due:g("due"),owner:g("owner"),st:g("st"),clients:cs,desc:$("#p_desc").value,deleted:false};if(!id){data.by=S.user;data.at=Date.now()}
+    const nid=id||newId("p");saveRow("projects",nid,data).then(ok=>ok&&toast("저장했습니다."));closeDlg();if(!id)location.hash="project/"+nid}}
+function vProject(id){const p=(S.projects||{})[id];if(!p||p.deleted)return`<div class="empty">프로젝트를 찾을 수 없습니다. <a href="#projects">목록으로</a></div>`;
+  const today=kstToday(),s=pjStat(id),ts=tasks().filter(t=>t.project===id).sort((a,b)=>(a.start||"9")<(b.start||"9")?-1:1),kv=(l,v)=>`<div><span>${l}</span><b>${blank(v)?"-":esc(v)}</b></div>`;
+  const logs=Object.entries(p.logs||{}).filter(([,l])=>l&&!l.deleted).sort((a,b)=>b[1].at-a[1].at);
+  return`<div style="font-size:13px"><a href="#projects">프로젝트 매니저</a> / ${esc(p.name)}</div>
+  <div class="ph"><div><span class="pill t1">${esc(p.st||"계획")}</span> ${dueTag(p,today)}<h1 style="margin-top:6px">${esc(p.name)}</h1></div><div class="act"><button class="danger" id="pjDel" data-id="${id}">삭제</button><button class="primary" data-editpj="${id}">수정</button></div></div>
+  <div class="two"><div style="display:flex;flex-direction:column;gap:14px"><div class="sec"><h3>프로젝트 설명</h3><div class="body">${blank(p.desc)?"-":esc(p.desc)}</div>
+      <h3>기본 정보</h3><div class="kv">${kv("시작일",p.start)}${kv("처리 기한",p.due)}${kv("주 담당",mname(p.owner))}${kv("거래처",(p.clients||[]).map(cname).filter(Boolean).join(", "))}</div>
+      <h3>진행률</h3><div class="pbar"><b>${s.pct}%</b><div class="prog"><span style="width:${s.pct}%"></span></div><b>${s.d} / ${s.n} 완료</b></div></div>
+    <div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center">업무 <button class="primary" data-newtask="${today}" data-pj="${id}" data-cl="${esc((p.clients||[])[0]||"")}">+ 업무 추가</button></h3>
+      ${ts.length?`<div class="plist">${ts.map(t=>tLine(t,today,false)).join("")}</div>`:`<p class="note" style="margin:0">연결된 업무가 없습니다.</p>`}</div></div>
+    <div class="sec"><h3>프로젝트 로그 ${logs.length}</h3><textarea id="pjLog" rows="3" placeholder="진행 상황을 남겨 주세요." style="width:100%"></textarea><div style="text-align:right;margin:6px 0 10px"><button class="primary" id="pjLogAdd" data-id="${id}">등록</button></div>
+      ${logs.map(([lid,l])=>`<div class="log"><span>${esc(l.by||"")} · ${stamp(l.at)}</span> <button class="ghost" data-logdel="${lid}" data-id="${id}" style="float:right;font-size:11.5px">삭제</button><div class="body" style="font-size:13.5px">${esc(l.text)}</div></div>`).join("")||`<p class="note" style="margin:0">남긴 기록이 없습니다.</p>`}</div></div>`}
+
+/* ── 근태 관리 ── */
+const atVal=t=>t==="연차"?1:/^반차/.test(t)?.5:0;
+function atSum(a){return{leave:a.reduce((s,x)=>s+atVal(x.t),0),home:a.filter(x=>x.t==="재택근무").length,trip:a.filter(x=>x.t==="출장").length}}
+const atChip=(x,withName)=>`<span class="chip ${x.t==="연차"?"a1":/^반차/.test(x.t)?"a2":x.t==="재택근무"?"a3":"a4"}">${withName?esc(mnick(x.m))+" ":""}${esc(x.t)}</span>`;
+function vAttend(){const u=UI.at,ms=members(),all=rowsOf("attend").filter(x=>mem(x.m));if(!u.m||!mem(u.m))u.m=meId()||(ms[0]&&ms[0].id)||"";
+  const y=+u.ym.slice(0,4),mo=+u.ym.slice(5,7),today=kstToday();
+  const hd=`<div class="ph"><div style="display:flex;align-items:center;gap:12px"><h1>근태 관리</h1>${segs("atView",[["one","개인"],["all","전체"],["year","연간"]],u.view)}</div>
+    <div class="act"><button data-atmove="-1" title="이전">‹</button><b style="min-width:100px;text-align:center">${u.view==="year"?y+"년":y+"년 "+mo+"월"}</b><button data-atmove="1" title="다음">›</button></div></div>`;
+  if(!ms.length)return hd+`<div class="empty">먼저 <a href="#settings">설정</a>에서 멤버를 등록해 주세요. 등록한 멤버별로 연차·반차·재택근무·출장을 기록합니다.</div>`;
+  if(u.view==="year"){const yr=all.filter(x=>x.d.slice(0,4)===String(y));
+    return hd+`<div class="tw"><table><thead><tr><th>멤버</th>${Array.from({length:12},(_,i)=>`<th class="c">${i+1}월</th>`).join("")}<th class="c">연차</th><th class="c">재택</th><th class="c">출장</th></tr></thead><tbody>
+      ${ms.map(m=>{const mine=yr.filter(x=>x.m===m.id),t=atSum(mine);return`<tr><td>${mtag(m.id)} <b>${esc(m.name)}</b> <span style="color:var(--muted);font-size:12px">${esc(m.role||"직원")}</span></td>${Array.from({length:12},(_,i)=>{const s=atSum(mine.filter(x=>+x.d.slice(5,7)===i+1)),p=[s.leave?"연"+s.leave:"",s.home?"재"+s.home:"",s.trip?"출"+s.trip:""].filter(Boolean).join(" ");return`<td class="c" style="font-size:12px">${p||"—"}</td>`}).join("")}<td class="c"><b>${t.leave||"—"}</b></td><td class="c"><b>${t.home||"—"}</b></td><td class="c"><b>${t.trip||"—"}</b></td></tr>`}).join("")}</tbody></table></div>
+      <p class="note">연 = 연차 일수(반차는 0.5일), 재 = 재택근무 일수, 출 = 출장 일수입니다.</p>`}
+  const one=u.view==="one",mon=all.filter(x=>x.d.slice(0,7)===u.ym&&(!one||x.m===u.m)),t=atSum(mon);
+  const first=u.ym+"-01",g0=addDays(first,-dow(first));let n=42;if(addDays(g0,35).slice(0,7)!==u.ym)n=35;
+  return hd+`<div class="cols2"><div class="side2">${one?ms.map(m=>`<button data-atm="${m.id}" class="${m.id===u.m?"on":""}"><b>${mtag(m.id)}${esc(m.name)}</b><span>${esc(m.role||"직원")}</span></button>`).join(""):`<p class="note" style="margin:8px">전체 멤버의 기록을 한 달력에 모아 봅니다.</p>`}</div>
+    <div><div class="tiles"><div class="tile"><div class="l">연차</div><div class="v">${t.leave}<span style="font-size:13px"> 일</span></div></div><div class="tile"><div class="l">재택</div><div class="v">${t.home}<span style="font-size:13px"> 일</span></div></div><div class="tile"><div class="l">출장</div><div class="v">${t.trip}<span style="font-size:13px"> 일</span></div></div></div>
+      <div class="mgrid">${WK.map(w=>`<div class="wh">${w}</div>`).join("")}${Array.from({length:n},(_,i)=>{const d=addDays(g0,i),xs=mon.filter(x=>x.d===d);
+        return`<div class="mc at${d.slice(0,7)===u.ym?"":" out"}${d===today?" today":""}" data-atd="${d}" role="button" tabindex="0"><div class="mh"><b>${+d.slice(8)}</b></div>${xs.map(x=>atChip(x,!one)).join("")}</div>`}).join("")}</div>
+      <p class="note">날짜를 누르면 그날 기록을 추가하거나 지울 수 있습니다. 반차는 연차 0.5일로 셉니다.</p></div></div>`}
+function dlgAttend(d){const u=UI.at,one=u.view==="one",xs=rowsOf("attend").filter(x=>x.d===d&&mem(x.m)&&(!one||x.m===u.m));
+  dialog(`<h2>${+d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8)}일 ${one?esc(mname(u.m)):"전체"}</h2>
+    ${xs.length?xs.map(x=>`<div class="cli">${atChip(x,true)}<span>${esc(x.memo||"")}</span><button type="button" class="ghost" data-atdel="${x.id}">삭제</button></div>`).join(""):`<p class="note">등록된 내역이 없습니다.</p>`}
+    <div class="form" style="margin-top:12px"><label class="fld"><span>멤버</span>${sel("t_m",members().map(m=>[m.id,m.name]),u.m)}</label><label class="fld"><span>메모 (선택)</span><input type="text" id="t_memo"></label>
+    <div class="fld full"><span>추가</span><div class="checks">${AT.map(t=>`<button type="button" data-atadd="${t}">${t}</button>`).join("")}</div></div></div>
+    <div class="ft"><button data-x>닫기</button></div>`,"sm");
+  $("#dlgRoot .dlg").onclick=e=>{const a=e.target.closest("[data-atadd]"),x=e.target.closest("[data-atdel]");
+    if(a){saveRow("attend",newId("d"),{m:$("#t_m").value,d,t:a.dataset.atadd,memo:$("#t_memo").value.trim(),by:S.user,at:Date.now(),deleted:false});dlgAttend(d)}
+    else if(x){saveRow("attend",x.dataset.atdel,{deleted:true});dlgAttend(d)}}}
+
+/* ── 업무 매뉴얼 ── */
+function vManual(){const u=UI.mn,all=rowsOf("manual"),q=u.q.trim().toLowerCase();
+  let a=all.filter(d=>(u.cat==="*fav"?d.fav:!u.cat||d.cat===u.cat)&&(!q||(d.title+" "+(d.body||"")).toLowerCase().includes(q)));
+  a.sort(u.sort==="name"?(x,y)=>String(x.title).localeCompare(String(y.title),"ko"):(x,y)=>(y.mod||0)-(x.mod||0));
+  const b=(v,l,n)=>`<button data-mcat="${esc(v)}" class="${u.cat===v?"on":""}">${l}<span>${n}</span></button>`;
+  return head("업무 매뉴얼","사무실 업무 절차를 문서로 모아 둡니다.",`<button class="primary" id="mnNew">＋ 새 문서</button>`)+`
+  <div class="cols2"><div class="side2">${b("","▤ 전체 문서",all.length)}${b("*fav","☆ 즐겨찾기",all.filter(d=>d.fav).length)}<div class="sep" style="border-top:1px solid var(--line);margin:6px 0"></div>${MC.map(c=>b(c,esc(c),all.filter(d=>d.cat===c).length)).join("")}</div>
+    <div><div class="bar"><b>${u.cat==="*fav"?"즐겨찾기":u.cat||"전체 문서"}</b><span class="note" style="margin:0">${a.length}개 문서</span><input type="search" id="mnQ" placeholder="제목·내용 검색" value="${esc(u.q)}"><span class="sp">${segs("mnSort",[["name","이름순"],["mod","최근 수정순"]],u.sort)}</span></div>
+      ${a.length?`<div class="dgrid">${a.map(d=>`<div class="doc"><div class="ft2"><span class="pill">${esc(d.cat||"공통 업무")}</span><button class="star ${d.fav?"on":""}" data-mfav="${d.id}" title="즐겨찾기">${d.fav?"★":"☆"}</button></div><h4>${esc(d.title)}</h4><p>${esc(String(d.body||"").replace(/\s+/g," ").slice(0,100))}</p>
+        <div class="ft2"><span>수정 ${stamp(d.mod).slice(0,10)}</span><a href="#manual/${d.id}">문서 열기 →</a></div></div>`).join("")}</div>`:`<div class="empty">문서가 없습니다. ‘새 문서’로 첫 매뉴얼을 만들어 보세요.</div>`}</div></div>`}
+function vManualDoc(id){const d=(S.manual||{})[id];if(!d||d.deleted)return`<div class="empty">문서를 찾을 수 없습니다. <a href="#manual">목록으로</a></div>`;
+  return`<div style="font-size:13px"><a href="#manual">업무 매뉴얼</a> / ${esc(d.cat||"")}</div>
+  <div class="ph"><div><span class="pill">${esc(d.cat||"공통 업무")}</span><h1 style="margin-top:6px">${esc(d.title)}</h1><div class="desc">수정 ${stamp(d.mod)} ${d.modBy?"· "+esc(d.modBy):""}</div></div><div class="act"><button class="danger" id="mnDel" data-id="${id}">삭제</button><button class="primary" data-editmn="${id}">수정</button></div></div>
+  <div class="sec"><div class="body">${blank(d.body)?"내용이 없습니다.":esc(d.body)}</div></div>`}
+function dlgManual(id){const d=id?(S.manual||{})[id]||{}:{cat:MC.includes(UI.mn.cat)?UI.mn.cat:MC[0]};
+  dialog(`<h2>${id?"문서 수정":"새 문서"}</h2><div class="form"><label class="fld"><span>제목 *</span><input type="text" id="m_title" value="${esc(d.title||"")}"></label><label class="fld"><span>분류</span>${sel("m_cat",MC,d.cat||MC[0])}</label>
+    <label class="fld full"><span>내용</span><textarea id="m_body" rows="16" placeholder="진행 순서, 확인할 서류, 주의할 점을 적어 주세요.">${esc(d.body||"")}</textarea></label></div>
+    <div class="ft"><button data-x>취소</button><button class="primary" id="mSave">저장</button></div>`,"lg");
+  $("#mSave").onclick=()=>{const title=$("#m_title").value.trim();if(!title){toast("제목을 입력해 주세요.");return}
+    const nid=id||newId("m");saveRow("manual",nid,{title,cat:$("#m_cat").value,body:$("#m_body").value,mod:Date.now(),modBy:meName(),deleted:false}).then(ok=>ok&&toast("저장했습니다."));closeDlg();if(!id)location.hash="manual/"+nid}}
+
+/* ── 거래처 히스토리 ── */
+function hsList(){const u=UI.hs,q=u.q.trim().toLowerCase();return Object.entries(S.history||{}).filter(([,h])=>h).map(([id,h])=>({id,...h})).filter(h=>(u.tab==="trash"?h.deleted:!h.deleted)&&(u.tab!=="major"||h.major)&&(u.tab!=="follow"||h.follow)
+    &&(!u.client||h.client===u.client)&&(!u.type||h.type===u.type)&&(!u.from||h.date>=u.from)&&(!u.to||h.date<=u.to)&&(!q||[cname(h.client),h.title,h.body].some(v=>v&&String(v).toLowerCase().includes(q)))).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0))}
+const hItem=(h,on)=>`<div class="hi${on?" on":""}" data-hsel="${h.id}"><span>${esc(h.date||"")} · ${esc(h.type||"")}${h.major?" · ★ 주요":""}${h.follow?" · 후속 조치 필요":""}</span><b>${esc(h.title)}</b><span>${esc(cname(h.client))}${h.by?" · "+esc(h.by):""}</span></div>`;
+function vHistory(){const u=UI.hs,a=hsList(),h=a.find(x=>x.id===u.sel);
+  return head("거래처 히스토리","상담부터 주요 변화까지, 거래처의 흐름을 한곳에서 확인하세요.",`<button id="reload">새로고침</button><button class="primary" data-newhist="">+ 기록 추가</button>`)+`
+  <div class="bar">${segs("hsTab",[["all","전체"],["major","주요 히스토리"],["follow","후속 조치 필요"],["trash","휴지통"]],u.tab)}<input type="search" id="hsQ" placeholder="거래처명, 제목, 내용 검색" value="${esc(u.q)}">
+    ${sel("hsCl",clientOpts("전체 거래처"),u.client)}${sel("hsType",[["","모든 유형"],...HT],u.type)}<input type="date" id="hsFrom" value="${esc(u.from)}" title="시작일"><input type="date" id="hsTo" value="${esc(u.to)}" title="종료일"><button id="hsReset">초기화</button></div>
+  <div class="cols2 r"><div class="plist">${a.length?a.map(x=>hItem(x,x.id===u.sel)).join(""):`<div class="empty">표시할 히스토리가 없습니다. 검색 조건을 바꾸거나 새 기록을 추가해 주세요.</div>`}</div>
+    <div class="sec">${h?`<span class="pill">${esc(h.type||"")}</span> <span style="font-size:12.5px;color:var(--muted)">${esc(h.date||"")}</span><h3 style="font-size:17px;margin:8px 0 4px">${esc(h.title)}</h3>
+      <p style="margin:0 0 10px;font-size:13px">${h.client&&(S.clients||{})[h.client]?`<a href="#client/${h.client}">${esc(cname(h.client))}</a>`:esc(cname(h.client))}${h.person?" · 상담 상대 "+esc(h.person):""}${h.via?" · "+esc(h.via):""}</p>
+      <div class="body">${esc(h.body||"")}</div><p class="note">작성 ${esc(h.by||"")} ${stamp(h.at)}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${h.deleted?`<button data-hrest="${h.id}">복원</button>`:`<button class="primary" data-edithist="${h.id}">수정</button><button data-hflag="${h.id}" data-k="major">${h.major?"주요 표시 해제":"주요 히스토리로 표시"}</button><button data-hflag="${h.id}" data-k="follow">${h.follow?"후속 조치 완료":"후속 조치 필요로 표시"}</button><button class="danger" data-hdel="${h.id}">휴지통으로</button>`}</div>`
+      :`<p style="margin:0"><b>기록을 선택해 주세요</b></p><p class="note">상담 내용과 주요 결정, 후속 조치 여부를 함께 확인할 수 있습니다.</p>`}</div></div>`}
+function dlgHistory(id,pre){const h=id?(S.history||{})[id]||{}:Object.assign({date:kstToday(),type:"상담"},pre||{});
+  dialog(`<h2>${id?"기록 수정":"기록 추가"}</h2><div class="form"><label class="fld full"><span>거래처 *</span>${sel("h_client",clientOpts("거래처 선택"),h.client||"")}</label>
+    <label class="fld"><span>발생일 *</span><input type="date" id="h_date" value="${esc(h.date||"")}"></label><label class="fld"><span>기록 유형</span>${sel("h_type",HT,h.type||"상담")}</label>
+    <label class="fld full"><span>제목 *</span><input type="text" id="h_title" value="${esc(h.title||"")}" placeholder="예: 법인 전환 검토 시작"></label>
+    <div class="fld full"><span>내용 * <button type="button" class="ghost" id="hTpl" style="font-size:12px">기본 작성 틀 넣기</button></span><textarea id="h_body" rows="8" placeholder="상담 내용이나 주요 변화, 결정 사항을 자유롭게 남겨 주세요.">${esc(h.body||"")}</textarea></div>
+    <label class="fld"><span>상담 상대</span><input type="text" id="h_person" value="${esc(h.person||"")}" placeholder="대표자 또는 담당자"></label><label class="fld"><span>상담 경로</span>${sel("h_via",[["","선택 안 함"],...HV],h.via||"")}</label>
+    <div class="fld full"><div class="checks"><label class="ck"><input type="checkbox" id="h_major"${h.major?" checked":""}> 주요 히스토리로 표시</label><label class="ck"><input type="checkbox" id="h_follow"${h.follow?" checked":""}> 후속 조치 필요</label></div></div></div>
+    <div class="ft"><button data-x>취소</button><button class="primary" id="hSave">저장</button></div>`);
+  $("#hTpl").onclick=()=>{const b=$("#h_body");if(!b.value.trim())b.value="■ 상담 배경\n\n■ 주요 내용\n\n■ 결정 사항\n\n■ 후속 조치(담당·기한)\n";b.focus()};
+  $("#hSave").onclick=()=>{const g=k=>$("#h_"+k).value.trim();if(!g("client")||!g("date")||!g("title")||!g("body")){toast("거래처, 발생일, 제목, 내용을 입력해 주세요.");return}
+    const data={client:g("client"),date:g("date"),type:g("type"),title:g("title"),body:$("#h_body").value,person:g("person"),via:g("via"),major:$("#h_major").checked,follow:$("#h_follow").checked,deleted:false};if(!id){data.by=meName();data.at=Date.now()}
+    const nid=id||newId("h");UI.hs.sel=nid;saveRow("history",nid,data).then(ok=>ok&&toast("저장했습니다."));closeDlg()}}
+
+/* ── 연락처 ── */
+function vContacts(){const u=UI.ct,q=u.q.trim().toLowerCase(),rows=[];
+  clients2().filter(c=>!u.act||!isOut(c)).forEach(c=>{if(!blank(c.ceo)||!blank(c.phone)||!blank(c.email))rows.push({c,role:"대표자",name:c.ceo||"(대표자명 없음)",phone:c.phone,email:c.email});
+    if(!blank(c.staffName)||!blank(c.staffPhone)||!blank(c.staffEmail))rows.push({c,role:"담당자",name:c.staffName||"(이름 없음)",phone:c.staffPhone,email:c.staffEmail})});
+  const a=rows.filter(r=>(!u.kind||r.role===u.kind)&&(!q||[r.name,r.c.short,r.c.name,r.phone,r.email].some(v=>v&&String(v).toLowerCase().includes(q)))).sort((x,y)=>String(x.name).localeCompare(String(y.name),"ko"));
+  const tel=v=>blank(v)?"-":`<a href="tel:${esc(String(v).replace(/[^0-9+]/g,""))}">${esc(v)}</a> <button class="ghost" data-copy="${esc(v)}" style="font-size:11.5px;padding:1px 6px">복사</button>`;
+  return head("연락처","거래처에 등록한 대표자와 업무 담당자를 이름순으로 모았습니다.",`<button data-go="clients">거래처 목록 ↗</button>`)+`
+  <div class="bar"><input type="search" id="ctQ" placeholder="이름·거래처·전화번호·이메일 검색" value="${esc(u.q)}">${sel("ctKind",[["","전체"],"대표자","담당자"],u.kind)}<label class="ck"><input type="checkbox" id="ctAct"${u.act?" checked":""}> 활성 거래처만</label><b class="sp">${a.length}명</b></div>
+  ${a.length?`<div class="tw"><table><thead><tr><th>이름 / 직함</th><th>거래처</th><th>개인 연락처</th><th>이메일</th><th>거래처 대표 전화</th><th></th></tr></thead><tbody>${a.map(r=>`<tr><td><b>${esc(r.name)}</b> <span style="color:var(--muted);font-size:12px">${r.role}</span></td><td><a href="#client/${r.c.id}">${esc(r.c.short)}</a> ${engPill(r.c.engage)}</td><td>${tel(r.phone)}</td><td>${blank(r.email)?"-":`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`}</td><td>${tel(r.c.tel)}</td><td><a href="#client/${r.c.id}">상세 / 수정 ↗</a></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">표시할 연락처가 없습니다. 거래처 수정 화면에서 대표자와 업무 담당자 연락처를 입력하면 여기에 모입니다.</div>`}`}
+
+/* ── 파일 관리 (링크 등록) ── */
+function vFiles(){const u=UI.fl,q=u.q.trim().toLowerCase(),a=rowsOf("files").filter(f=>!q||[f.title,cname(f.client),f.memo,f.period].some(v=>v&&String(v).toLowerCase().includes(q)));
+  const key={client:f=>cname(f.client)||"거래처 미지정",tax:f=>f.tax||"세목 미지정",period:f=>f.period||"기간 미지정",kind:f=>f.kind||"종류 미지정"}[u.grp],groups={};
+  a.forEach(f=>(groups[key(f)]=groups[key(f)]||[]).push(f));
+  return head("파일 관리",`총 ${a.length}건`,`<button class="primary" id="flNew">+ 자료 링크 등록</button>`)+`
+  <div class="bar">${segs("flGrp",[["client","거래처별"],["tax","세목별"],["period","기간별"],["kind","문서종류별"]],u.grp)}<input type="search" id="flQ" placeholder="제목·거래처·기간 검색" value="${esc(u.q)}"></div>
+  ${a.length?Object.keys(groups).sort((x,y)=>x.localeCompare(y,"ko")).map(g=>`<div class="sec" style="margin-bottom:12px"><h3>${esc(g)} <span style="color:var(--muted);font-weight:500">${groups[g].length}</span></h3><div class="tw"><table><thead><tr><th>제목</th><th>거래처</th><th>세목</th><th>기간</th><th>종류</th><th>메모</th><th></th></tr></thead><tbody>
+    ${groups[g].sort((x,y)=>(y.at||0)-(x.at||0)).map(f=>`<tr><td>${/^https?:\/\//i.test(f.url||"")?`<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(f.title)}</b> ↗</a>`:`<b>${esc(f.title)}</b>`}</td><td>${esc(cname(f.client))}</td><td>${esc(f.tax||"")}</td><td>${esc(f.period||"")}</td><td>${esc(f.kind||"")}</td><td class="wrap">${esc(f.memo||"")}</td><td><button class="ghost" data-editfl="${f.id}">수정</button></td></tr>`).join("")}</tbody></table></div></div>`).join(""):`<div class="empty">등록한 자료가 없습니다.</div>`}
+  <p class="note">이 페이지는 파일 자체를 보관하지 않습니다. 구글 드라이브 등에 올린 파일·폴더의 링크를 거래처, 세목, 기간별로 정리해 두는 화면입니다. 참조 사이트의 ‘폴더 스캔’(PC 폴더 자동 분류)은 지금 구성(Cloudflare 무료 요금제)으로는 만들 수 없어 넣지 않았습니다.</p>`}
+function dlgFile(id){const f=id?(S.files||{})[id]||{}:{period:kstToday().slice(0,7)};
+  dialog(`<h2>${id?"자료 수정":"자료 링크 등록"}</h2><div class="form"><label class="fld full"><span>제목 *</span><input type="text" id="f_title" value="${esc(f.title||"")}" placeholder="예: 11월 귀속 원천세 납부서"></label>
+    <label class="fld full"><span>링크 (https://...)</span><input type="url" id="f_url" value="${esc(f.url||"")}" placeholder="구글 드라이브 등 파일·폴더 주소" style="width:100%"></label>
+    <label class="fld"><span>거래처</span>${sel("f_client",clientOpts("거래처 선택"),f.client||"")}</label><label class="fld"><span>세목</span>${sel("f_tax",[["","-"],...FTAX],f.tax||"")}</label>
+    <label class="fld"><span>기간</span><input type="text" id="f_period" value="${esc(f.period||"")}" placeholder="예: 2026-11, 2026년 2기"></label><label class="fld"><span>문서 종류</span>${sel("f_kind",[["","-"],...FKIND],f.kind||"")}</label>
+    <label class="fld full"><span>메모</span><input type="text" id="f_memo" value="${esc(f.memo||"")}"></label></div>
+    <div class="ft">${id?`<button class="l danger" id="fDel">삭제</button>`:""}<button data-x>취소</button><button class="primary" id="fSave">저장</button></div>`);
+  $("#fSave").onclick=()=>{const g=k=>$("#f_"+k).value.trim();if(!g("title")){toast("제목을 입력해 주세요.");return}
+    if(g("url")&&!/^https?:\/\//i.test(g("url"))){toast("링크는 https:// 로 시작하는 주소여야 합니다.");return}
+    const data={title:g("title"),url:g("url"),client:g("client"),tax:g("tax"),period:g("period"),kind:g("kind"),memo:g("memo"),deleted:false};if(!id){data.by=S.user;data.at=Date.now()}
+    saveRow("files",id||newId("f"),data).then(ok=>ok&&toast("저장했습니다."));closeDlg()};
+  if(id)$("#fDel").onclick=e=>sure(e.currentTarget,()=>{saveRow("files",id,{deleted:true});closeDlg();toast("삭제했습니다.")})}
+
+/* ── 원천세 납부서 발송 ── */
+function vWhSend(){const ym=UI.month,u=UI.whv,all=whRows(ym),co=((S.office||{}).company||{}).name||"";
+  const rows=all.filter(r=>(!u.q||match(r.c,u.q)||String(r.c.short).includes(u.q))&&(!u.mgr||r.c.manager===u.mgr));
+  const sent=all.filter(r=>r.raw.sendChk).length,subj=encodeURIComponent(`${co?"["+co+"] ":""}${+ym.slice(0,4)}년 ${+ym.slice(5,7)}월 귀속 원천세 납부서 안내`);
+  const ck=(r,k)=>`<td class="c"><input type="checkbox" data-wk="${r.id}" data-k="${k}"${r.raw[k]?" checked":""}></td>`;
+  return`<div class="ph"><div style="display:flex;align-items:center;gap:12px"><h1>원천세</h1>${segs("whTab",[["chk","신고 체크"],["send","납부서 발송"]],"send")}</div><div class="act">${monthBar()}</div></div>
+  <div class="bar"><input type="search" id="whQ" placeholder="거래처 검색..." value="${esc(u.q)}">${sel("whMgr",[["","담당자 전체"],...managers()],u.mgr)}<span class="pbar sp">납부서 발송 <b>${sent}/${all.length}</b></span></div>
+  ${all.length?`<div class="tw"><table class="wt"><thead><tr><th class="gA st">코드</th><th class="gA st2">약칭</th><th class="gA">담당자</th><th class="gA">수신 메일</th><th class="gA">핸드폰</th><th class="gC">원천세<br>신고</th><th class="gC">대표<br>체크</th><th class="gC">납부서<br>발송</th><th class="gC">납부<br>확인</th><th class="gD">메일 쓰기</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td class="st" style="color:var(--muted)">${esc(r.c.code||"")}</td><td class="st2"><a href="#client/${r.id}" style="color:inherit;text-decoration:none;font-weight:600">${esc(r.c.short)}</a></td><td>${mgr(r.c.manager)}</td><td>${blank(r.c.email)?`<span style="color:#b3bac3">미등록</span>`:esc(r.c.email)}</td><td>${esc(r.c.phone||"-")}</td>
+      <td class="c gl">${wcell(r.id,"file",r.o.file,1)}</td>${ck(r,"ceoChk")}${ck(r,"sendChk")}${ck(r,"payChk")}<td class="c gl">${blank(r.c.email)?"-":`<a href="mailto:${esc(r.c.email)}?subject=${subj}">메일 쓰기 ↗</a>`}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">이 달 체크리스트가 아직 없습니다. ‘신고 체크’ 탭에서 먼저 만들어 주세요.</div>`}
+  <p class="note">‘메일 쓰기’는 내 컴퓨터의 메일 프로그램을 수신 주소와 제목이 채워진 상태로 엽니다. 납부서 파일은 직접 첨부해야 합니다. 참조 사이트의 홈택스 신고내역 자동 수집, 일괄 다운로드, 카톡·문자 자동 발송은 외부 연동(홈택스 인증서, 발송 대행사 계약)이 필요해 넣지 않았습니다. 체크 표시는 ‘신고 체크’ 탭과 같은 값입니다.</p>`}
+
+/* ── 설정 ── */
+function vSettings2(){const co=(S.office||{}).company||{},ms=members(),f=(k,l,full)=>`<label class="fld${full?" full":""}"><span>${l}</span><input type="text" id="co_${k}" value="${esc(co[k]||"")}"></label>`;
+  return head("설정","회사 기본정보, 멤버 관리, 데이터")+`
+  <div class="sec" style="margin-bottom:14px"><h3>회사 기본정보</h3><p class="note" style="margin:0 0 8px">대시보드와 납부서 안내 메일 제목 등에 쓰는 사무소 기본정보입니다.</p>
+    <div class="form">${f("name","회사명")}${f("ceo","대표자명")}${f("bizNo","사업자등록번호")}${f("tel","전화번호")}${f("addr","주소",1)}</div><div style="text-align:right;margin-top:8px"><button class="primary" id="coSave">저장</button></div></div>
+  <div class="sec" style="margin-bottom:14px"><h3 style="display:flex;justify-content:space-between;align-items:center">멤버 관리 <button class="primary" id="mbNew">+ 멤버 추가</button></h3>
+    <p class="note" style="margin:0 0 8px">업무 담당, 프로젝트 주 담당, 근태 기록에 쓰는 직원 목록입니다. 로그인 이메일을 적어 두면 그 사람이 접속했을 때 ‘내 계정’으로 인식해 새 업무의 담당자로 미리 넣어 줍니다. 실제 접속 허용은 Cloudflare Access의 staff 정책에서 따로 관리합니다.</p>
+    ${ms.length?`<div class="tw"><table><thead><tr><th>이름</th><th>표시 이름</th><th>권한</th><th>로그인 이메일</th><th></th></tr></thead><tbody>${ms.map(m=>`<tr><td>${mtag(m.id)} <b>${esc(m.name)}</b>${m.id===meId()?` <span class="pill t1">내 계정</span>`:""}</td><td>${esc(m.nick||"")}</td><td>${esc(m.role||"직원")}</td><td>${blank(m.email)?`<span style="color:#b3bac3">미등록</span>`:esc(m.email)}</td><td><button class="ghost" data-editmb="${m.id}">수정</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="note" style="margin:0">등록한 멤버가 없습니다.</p>`}</div>
+  <div class="sec"><h3>데이터</h3><p style="margin:0 0 8px;font-size:13.5px">왼쪽 아래 ‘백업 내려받기’로 전체 데이터를 파일로 받을 수 있습니다. 저장된 데이터가 하나도 없을 때만 ‘처음 데이터 가져오기’가 나타납니다.</p>
+    <h3>거래처 담당자 이름</h3><p style="margin:0;font-size:13.5px">거래처 수정 화면의 ‘담당’ 칸에 적은 이름: ${managers().map(esc).join(", ")||"없음"}</p></div>`}
+function dlgMember(id){const m=id?(S.members||{})[id]||{}:{role:"직원",color:"#2f6fed"};
+  dialog(`<h2>${id?"멤버 수정":"멤버 추가"}</h2><div class="form"><label class="fld"><span>이름 *</span><input type="text" id="b_name" value="${esc(m.name||"")}"></label><label class="fld"><span>표시 이름 (꼬리표)</span><input type="text" id="b_nick" value="${esc(m.nick||"")}" placeholder="예: 서진"></label>
+    <label class="fld"><span>권한</span>${sel("b_role",["관리자","직원"],m.role||"직원")}</label><label class="fld"><span>색상</span><input type="color" id="b_color" value="${esc(/^#[0-9a-fA-F]{6}$/.test(m.color||"")?m.color:"#2f6fed")}"></label>
+    <label class="fld full"><span>로그인 이메일</span><input type="text" id="b_email" value="${esc(m.email||"")}" placeholder="접속할 때 쓰는 이메일"></label></div>
+    <p class="note">권한은 표시용입니다. 지금은 로그인한 사람 누구나 같은 화면을 보고 수정할 수 있습니다.</p>
+    <div class="ft">${id?`<button class="l danger" id="bDel">삭제</button>`:""}<button data-x>취소</button><button class="primary" id="bSave">저장</button></div>`,"sm");
+  $("#bSave").onclick=()=>{const g=k=>$("#b_"+k).value.trim();if(!g("name")){toast("이름을 입력해 주세요.");return}
+    const data={name:g("name"),nick:g("nick"),role:g("role"),color:g("color"),email:g("email").toLowerCase(),deleted:false};if(!id)data.order=Date.now();
+    saveRow("members",id||newId("u"),data).then(ok=>ok&&toast("저장했습니다."));closeDlg()};
+  if(id)$("#bDel").onclick=e=>sure(e.currentTarget,()=>{saveRow("members",id,{deleted:true});closeDlg();toast("삭제했습니다.")})}
+
+/* ── 대시보드·거래처 상세 연결 ── */
+function dashWork(){const today=kstToday(),me=meId(),mine=tasks().filter(t=>tOpen(t)&&(!me||(t.who||[]).includes(me))),td=mine.filter(t=>tOn(t,today)),ov=mine.filter(t=>tOver(t,today)),wk=mine.filter(t=>t.start>today&&t.start<=addDays(today,7));
+  const pj=rowsOf("projects").filter(p=>(p.st||"계획")==="진행").sort((a,b)=>(a.due||"9")<(b.due||"9")?-1:1);
+  return`<div class="card"><h2>처리할 업무 <span style="font-weight:400;color:var(--muted);font-size:12.5px">${me?"내 담당":"사무실 전체"}</span><button class="ghost" data-go="tasks" style="float:right">스케줄러 열기 ↗</button></h2>
+    <div class="stat4"><div><span>오늘 할 일</span><b>${td.length}</b></div><div><span>기한 경과</span><b style="${ov.length?"color:#d64545":""}">${ov.length}</b></div><div><span>앞으로 7일</span><b>${wk.length}</b></div><div><span>전체 진행 업무</span><b>${mine.length}</b></div></div>
+    ${[...ov,...td.filter(t=>!ov.includes(t))].length?`<ul class="list" style="margin-top:10px">${[...ov,...td.filter(t=>!ov.includes(t))].slice(0,6).map(t=>`<li data-task="${t.id}" style="cursor:pointer"><div class="t"><b>${esc(t.title)}</b><span>${esc(cname(t.client))}${tOver(t,today)?" · 기한 "+tEnd(t)+" 경과":""}</span></div><span class="badge ${t.st==="In Progress"?"b1":""}">${esc(t.st)}</span></li>`).join("")}</ul>`:`<p class="note" style="margin:10px 0 0">오늘 처리할 업무가 없습니다.</p>`}</div>
+  <div class="card"><h2>진행 중인 프로젝트 <button class="ghost" data-go="projects" style="float:right">전체 ↗</button></h2>
+    ${pj.length?`<ul class="list">${pj.slice(0,6).map(p=>{const s=pjStat(p.id);return`<li data-go="project/${p.id}" style="cursor:pointer"><div class="t"><b>${esc(p.name)}</b><span>${esc(mname(p.owner))} · 완료 ${s.d}/${s.n}${p.due?" · 기한 "+esc(p.due):""}</span></div>${dueTag(p,today)}</li>`}).join("")}</ul>`:`<p class="note" style="margin:0">진행 중인 프로젝트가 없습니다.</p>`}</div>`}
+function clientSide(id){const today=kstToday(),hs=rowsOf("history").filter(h=>h.client===id).sort((a,b)=>a.date<b.date?1:-1),ts=tasks().filter(t=>t.client===id&&tOpen(t)),ps=rowsOf("projects").filter(p=>(p.clients||[]).includes(id)),fs=rowsOf("files").filter(f=>f.client===id);
+  return`<div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center">히스토리 ${hs.length}<button class="ghost" data-newhist="${id}">+ 기록 추가</button></h3>${hs.length?`<div class="plist">${hs.slice(0,5).map(h=>hItem(h,false)).join("")}</div>`:`<p class="note" style="margin:0">남긴 기록이 없습니다.</p>`}</div>
+  <div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center">진행 업무 ${ts.length}<button class="ghost" data-newtask="${today}" data-cl="${id}">+ 업무 추가</button></h3>${ts.length?`<ul class="list">${ts.slice(0,6).map(t=>`<li data-task="${t.id}" style="cursor:pointer"><div class="t"><b>${esc(t.title)}</b><span>${tEnd(t)?"기한 "+tEnd(t):"날짜 미지정"} ${(t.who||[]).map(mnick).map(esc).join("·")}</span></div><span class="badge">${esc(t.st)}</span></li>`).join("")}</ul>`:`<p class="note" style="margin:0">진행 중인 업무가 없습니다.</p>`}</div>
+  <div class="sec"><h3>프로젝트 ${ps.length}</h3>${ps.length?`<ul class="list">${ps.map(p=>`<li data-go="project/${p.id}" style="cursor:pointer"><div class="t"><b>${esc(p.name)}</b><span>${esc(p.st||"계획")}${p.due?" · 기한 "+esc(p.due):""}</span></div></li>`).join("")}</ul>`:`<p class="note" style="margin:0">연결된 프로젝트가 없습니다.</p>`}</div>
+  <div class="sec"><h3>자료 ${fs.length}</h3>${fs.length?`<ul class="list">${fs.slice(0,6).map(f=>`<li><div class="t"><b>${/^https?:\/\//i.test(f.url||"")?`<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.title)} ↗</a>`:esc(f.title)}</b><span>${esc([f.tax,f.period,f.kind].filter(Boolean).join(" · "))}</span></div></li>`).join("")}</ul>`:`<p class="note" style="margin:0">등록한 자료가 없습니다. <a href="#files">파일 관리</a>에서 링크를 등록할 수 있습니다.</p>`}</div>`}
+
+/* ── 2차 화면 이벤트 ── */
+document.addEventListener("input",e=>{const t=e.target,m={pdQ:["pd","q"],mnQ:["mn","q"],hsQ:["hs","q"],ctQ:["ct","q"],flQ:["fl","q"]}[t.id];if(m&&!t.closest("#dlgRoot")){UI[m[0]][m[1]]=t.value;render()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.closest("#dlgRoot"))return;const id=t.id;
+  const m={tkWho:["tk","who"],pdSt:["pd","st"],pdWho:["pd","who"],pdWhen:["pd","when"],pdUntil:["pd","until"],pjCl:["pj","client"],hsType:["hs","type"],hsCl:["hs","client"],hsFrom:["hs","from"],hsTo:["hs","to"],ctKind:["ct","kind"]}[id];
+  if(m){UI[m[0]][m[1]]=t.value;render();return}
+  if(id==="ctAct"){UI.ct.act=t.checked;render();return}
+  if(t.dataset.tdone){saveRow("tasks",t.dataset.tdone,{st:t.checked?"Done":"Planned"});return}
+  if(t.dataset.pdsel){if(t.checked)UI.pd.sel[t.dataset.pdsel]=1;else delete UI.pd.sel[t.dataset.pdsel];render();return}
+  if(id==="pdAll"){UI.pd.sel={};if(t.checked)pdList().forEach(x=>UI.pd.sel[x.id]=1);render()}});
+document.addEventListener("click",e=>{const t=e.target;if(t.closest("#dlgRoot"))return;let x;
+  if(t.matches("[data-tdone],[data-pdsel],#pdAll"))return;
+  if(x=t.closest("[data-newtask]")){dlgTask(null,{start:x.dataset.newtask||kstToday(),project:x.dataset.pj||"",client:x.dataset.cl||""});return}
+  if(x=t.closest("[data-task]")){dlgTask(x.dataset.task);return}
+  if(x=t.closest("[data-tkmove]")){const n=+x.dataset.tkmove,u=UI.tk;u.day=n===0?kstToday():u.view==="week"?addDays(u.day,7*n):addMon(u.day.slice(0,8)+"01",n);render();return}
+  if(t.closest("#pdReset")){Object.assign(UI.pd,{q:"",st:"pending",who:"",when:"",until:"",sel:{}});render();return}
+  if(x=t.closest("#pdDel")){sure(x,()=>{const rows={};pdList().forEach(k=>{if(UI.pd.sel[k.id])rows[k.id]={deleted:true}});UI.pd.sel={};if(Object.keys(rows).length)write("store/tasks",{rows}).then(ok=>ok&&toast("삭제했습니다."))});return}
+  if(x=t.closest("[data-newpj]")){dlgProject(null,{st:x.dataset.newpj,clients:UI.pj.client?[UI.pj.client]:[]});return}
+  if(x=t.closest("[data-editpj]")){dlgProject(x.dataset.editpj);return}
+  if(x=t.closest("#pjDel")){sure(x,()=>{saveRow("projects",x.dataset.id,{deleted:true});toast("삭제했습니다.");location.hash="projects"});return}
+  if(x=t.closest("#pjLogAdd")){const v=$("#pjLog").value.trim();if(!v){toast("내용을 입력해 주세요.");return}saveRow("projects",x.dataset.id,{logs:{[newId("l")]:{by:meName(),at:Date.now(),text:v}}});return}
+  if(x=t.closest("[data-logdel]")){saveRow("projects",x.dataset.id,{logs:{[x.dataset.logdel]:{deleted:true}}});return}
+  if(x=t.closest("[data-atmove]")){const u=UI.at,n=+x.dataset.atmove;u.ym=u.view==="year"?(+u.ym.slice(0,4)+n)+u.ym.slice(4):addMonth(u.ym,n);render();return}
+  if(x=t.closest("[data-atm]")){UI.at.m=x.dataset.atm;render();return}
+  if(x=t.closest("[data-atd]")){dlgAttend(x.dataset.atd);return}
+  if(x=t.closest("[data-mcat]")){UI.mn.cat=x.dataset.mcat;render();return}
+  if(x=t.closest("[data-mfav]")){const d=(S.manual||{})[x.dataset.mfav];if(d)saveRow("manual",x.dataset.mfav,{fav:!d.fav});return}
+  if(t.closest("#mnNew")){dlgManual(null);return}
+  if(x=t.closest("[data-editmn]")){dlgManual(x.dataset.editmn);return}
+  if(x=t.closest("#mnDel")){sure(x,()=>{saveRow("manual",x.dataset.id,{deleted:true});toast("삭제했습니다.");location.hash="manual"});return}
+  if(x=t.closest("[data-newhist]")){dlgHistory(null,{client:x.dataset.newhist||UI.hs.client||""});return}
+  if(x=t.closest("[data-edithist]")){dlgHistory(x.dataset.edithist);return}
+  if(x=t.closest("[data-hflag]")){const h=(S.history||{})[x.dataset.hflag];if(h)saveRow("history",x.dataset.hflag,{[x.dataset.k]:!h[x.dataset.k]});return}
+  if(x=t.closest("[data-hdel]")){saveRow("history",x.dataset.hdel,{deleted:true});UI.hs.sel="";toast("휴지통으로 옮겼습니다.");return}
+  if(x=t.closest("[data-hrest]")){saveRow("history",x.dataset.hrest,{deleted:false});UI.hs.sel="";toast("복원했습니다.");return}
+  if(x=t.closest("[data-hsel]")){if(route2()[0]==="history"){UI.hs.sel=x.dataset.hsel;render()}else{Object.assign(UI.hs,{tab:"all",q:"",type:"",from:"",to:"",client:((S.history||{})[x.dataset.hsel]||{}).client||"",sel:x.dataset.hsel});location.hash="history"}return}
+  if(t.closest("#hsReset")){Object.assign(UI.hs,{q:"",client:"",type:"",from:"",to:""});render();return}
+  if(x=t.closest("[data-copy]")){const v=x.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("복사했습니다."),()=>toast("복사하지 못했습니다."));return}
+  if(t.closest("#flNew")){dlgFile(null);return}
+  if(x=t.closest("[data-editfl]")){dlgFile(x.dataset.editfl);return}
+  if(t.closest("#coSave")){const d={};["name","ceo","bizNo","tel","addr"].forEach(k=>d[k]=$("#co_"+k).value.trim());saveRow("office","company",d).then(ok=>ok&&toast("저장했습니다."));return}
+  if(t.closest("#mbNew")){dlgMember(null);return}
+  if(x=t.closest("[data-editmb]")){dlgMember(x.dataset.editmb);return}});
+
 /* ───────── 시작 ───────── */
 function sync(t){$("#sync").textContent=t}
 function start(){S.ready=true;render()}
@@ -837,6 +1258,7 @@ function apply(data){
   const d=data.docs||{};
   S.clients=clone((d["store/clients"]&&d["store/clients"].body.rows)||{});
   S.agency=clone((d["store/agency"]&&d["store/agency"].body.rows)||{});
+  STORES.forEach(k=>{S[k]=clone((d["store/"+k]&&d["store/"+k].body.rows)||{})});
   const m={};Object.keys(d).forEach(p=>{if(p.startsWith("months/"))m[p.slice(7)]=clone(d[p].body)});S.months=m;
   const ck={};Object.keys(d).forEach(p=>{if(p.startsWith("checks/"))ck[p.slice(7)]=clone(d[p].body)});S.checks=ck;
   S.user=data.user||"";

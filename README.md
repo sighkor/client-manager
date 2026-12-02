@@ -33,3 +33,9 @@
 ## 배포 기록
 
 - 2026-12-02 Cloudflare Pages 프로젝트 `client-manager`, D1 `clients-db`(바인딩 `DB`), Access 로그인 설정 완료.
+
+## 2차 화면 (2026-12-02)
+
+업무 스케줄러(주간·월간), 펜딩 업무, 프로젝트 매니저, 근태 관리, 업무 매뉴얼, 거래처 히스토리, 연락처, 파일 관리(링크 등록), 원천세 납부서 발송 탭, 설정(회사 기본정보·멤버)을 추가했다.
+저장 문서는 `store/tasks`, `store/projects`, `store/attend`, `store/manual`, `store/history`, `store/files`, `store/members`, `store/office` 이며 모두 `{rows:{id:{...}}}` 형태다.
+참조 사이트 기능 중 구글 캘린더 연동, 홈택스 자동 수집, 카톡·문자 발송, PC 폴더 스캔, 프로젝트 타임라인(간트)은 넣지 않았다.
